@@ -3,12 +3,21 @@
 #28-12-2026
 #
 
-install_nrpe() {
+install_nrpe_on_client() {
 prenrpe1=`sudo apt install net-tools`
 prenrpe2=``
 nrpe1=`wget http://assets.nagios.com/downloads/nagiosxi/agents/linux-nrpe-agent.tar.gz`
 nrpe2=`tar xzf linux-nrpe-agent.tar.gz`
 nrpe3=`cd linux-nrpe-agent;sudo ./fullinstall -y`
+
+}
+
+install_nrpe_on_server() {
+prenrpe1=`sudo apt install net-tools`
+prenrpe2=``
+nrpe1=`wget http://assets.nagios.com/downloads/nagiosxi/agents/linux-nrpe-agent.tar.gz`
+nrpe2=`tar xzf linux-nrpe-agent.tar.gz`
+nrpe3=`cd linux-nrpe-agent;./configure;make check_nrpe;make install-plugin`
 
 }
 
@@ -47,6 +56,8 @@ fi
 
 }
 
-install_nrpe
+install_nrpe_on_client
+
+#install_nrpe_on_server()
 
 check_nrpe
