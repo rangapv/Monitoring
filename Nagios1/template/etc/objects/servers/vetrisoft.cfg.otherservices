@@ -1,0 +1,115 @@
+###############################################################################
+# TEMPLATES.CFG - SAMPLE OBJECT TEMPLATES
+#
+#
+# NOTES: This config file provides you with some example object definition
+#        templates that are refered by other host, service, contact, etc.
+#        definitions in other config files.
+#       
+#        You don't need to keep these definitions in a separate file from your
+#        other object definitions.  This has been done just to make things
+#        easier to understand.
+#
+###############################################################################
+
+
+
+###############################################################################
+###############################################################################
+#
+# CONTACT TEMPLATES
+#
+###############################################################################
+###############################################################################
+###############################################################################
+###############################################################################
+#
+# HOST TEMPLATES
+#
+###############################################################################
+###############################################################################
+
+# Generic host definition template - This is NOT a real host, just a template!
+
+
+# Linux host definition template - This is NOT a real host, just a template!
+
+define host{
+	use				generic-host	; This template inherits other values from the generic-host template
+	name				mylinux-box	; The name of this host template
+	host_name		        vetrisoft	
+	address			 	18.237.37.203	
+	check_period			24x7		; By default, Linux hosts are checked round the clock
+	check_interval			5		; Actively check the host every 5 minutes
+	retry_interval			1		; Schedule host check retries at 1 minute intervals
+	max_check_attempts		10		; Check each Linux host 10 times (max)
+        check_command           	check-host-alive ; Default command to check Linux hosts
+#        check_command           	check_nrpe 	; Default command to check Linux hosts
+	notification_period		workhours	; Linux admins hate to be woken up, so we only notify during the day
+							; Note that the notification_period variable is being overridden from
+							; the value that is inherited from the generic-host template!
+	notification_interval		120		; Resend notifications every 2 hours
+	notification_options		d,u,r		; Only send notifications for specific host states
+#	contact_groups			ec2-user	; Notifications get sent to the admins by default
+	register			1		; DONT REGISTER THIS DEFINITION - ITS NOT A REAL HOST, JUST A TEMPLATE!
+	}
+
+
+# We define a generic printer template that can be used for most printers we monitor
+
+define service {
+	use	generic-service
+	host_name	mylinuxclient1
+	service_description	PING	
+	check_command	check_nrpe!check_ping
+}
+
+define service {
+	use	generic-service
+	host_name	mylinuxclient1
+	service_description	NRPE	
+	check_command	check_nrpe
+}
+
+define service {
+	use	generic-service
+	host_name	mylinuxclient1
+	service_description	users	
+	check_command	check_nrpe!check_users
+}
+
+define service {
+	use	generic-service
+	host_name	mylinuxclient1	
+	service_description	load	
+	check_command	check_nrpe!check_load
+}
+
+
+#02/08/15 Service definiton added to monitor the load average of the processor of the linux remote client
+define service {
+	use	generic-service
+	host_name	mylinuxclient1
+	service_description	Load Average
+	check_command	check_nrpe!check_load_average
+	}
+
+define service {
+	use	generic-service
+	host_name	mylinuxclient1	
+	service_description	/dev/hda1	
+	check_command	check_nrpe!check_hda1
+}
+define service {
+	use	generic-service
+	host_name	mylinuxclient1	
+	service_description	Zombie Procs	
+	check_command	check_nrpe!check_zombie_procs
+}
+define service {
+	use	generic-service
+	host_name	mylinuxclient1	
+	service_description	Procs	
+	check_command	check_nrpe!check_total_procs
+}
+# Define a template for switches that we can reuse
