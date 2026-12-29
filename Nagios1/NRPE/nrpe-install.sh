@@ -6,9 +6,12 @@
 install_nrpe_on_client() {
 prenrpe1=`sudo apt install net-tools`
 prenrpe2=``
-nrpe1=`wget http://assets.nagios.com/downloads/nagiosxi/agents/linux-nrpe-agent.tar.gz`
+if [[ (! -f ./linux-nrpe-agent.tar.gz) ]]
+then
+    nrpe1=`wget http://assets.nagios.com/downloads/nagiosxi/agents/linux-nrpe-agent.tar.gz`
+fi
 nrpe2=`tar xzf linux-nrpe-agent.tar.gz`
-nrpe3=`cd linux-nrpe-agent;sudo ./fullinstall -y`
+nrpe3=`cd linux-nrpe-agent;sudo ./fullinstall`
 
 }
 

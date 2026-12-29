@@ -11,14 +11,15 @@ then
         echo "script usuage {nagiosclient.sh <new-nagios-server-ip>}"
 	exit
 fi
-
+echo "$1"
+bkpnrpecf=`cp /etc/xinetd.d/nrpe ./nrpe.bkp`
 file2="/etc/xinetd.d/nrpe"
 xline1="only_from       = 127.0.0.1"
-xline2="only_from       = 127.0.0.1 $1"
-chaxinet=`sudo sed -i "s|${xline1}|${xline2}|g" $file2`
+xline2="    only_from       = 127.0.0.1 ${1}"
+chaxinet=`sudo sed -i[bkp] "s/.*${xline1}.*/${xline2}/" $file2`
 chaxinets="$?"
 
-if [[ ( ("$chaxinets" == "0" ) ]]
+if [[ ("$chaxinets" == "0" ) ]]
 then
 	echo "THe file nrpe(config) in etc/xinetd.d folder is changed to reflect the new Nagios-server IP $1"
 	nrpere1=`sudo service xinetd restart`
