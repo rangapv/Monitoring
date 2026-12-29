@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+##author:rangapv@yahoo.com
+#29-12-2026
+#usage: nagiosserver1.sh <new-nagios-client-ip>
+
+echo "This is Nagios Client IP config change to be updated on the Nagios Server"
+nagios_client_ip_update() {
+
+if [[ (-z "$1" ) ]]
+then
+	echo "The script needs the new Nagios client-IP:"
+        echo "script usuage {nagiosclient.sh <new-nagios-client-ip>}"
+	exit
+fi
+file1="/usr/local/nagios/etc/nagios.cfg"
+file2="/usr/local/nagios/etc/objects/servers/mylinuxclient1.cfg"
+xline1="address"
+xline2="address                         ${1}"
+chaxinet=`sudo sed -i[bkp] "s/${xline1}.*/${xline2}/" $file2`
+chaxinets="$?"
+echo "$chaxinets"
+
+if [[ ("$chaxinets" == "0" ) ]]
+then
+	echo "The file $file2 is changed to reflect the new Nagios-client IP $1"
+	grpchk1=`grep -e $file2 $file1`
+	grpchk1s="$?"
+	if [[ ( "$grpchk1s" == 0 ) ]]
+	then
+		echo "the client configration file entry is present in the Main nagios.cfg File..all good so far"
+	else
+		echo "the client configuration file entry is missing in the Main nagios.cfg file, update its ENTRY there and restart services"
+	fi
+	echo "Do you need to validate config and restart nagios services.. (y/n)?"
+	read input
+	if [[ ( "$input" == "y" ) ]]
+	then
+	source <(curl -s  https://raw.githubusercontent.com/rangapv/Monitoring/refs/heads/main/Nagios1/nagios-restart.sh)
+	echo ""
+	fi
+else
+	echo "The Nagios client-IP update failed"
+fi
+
+}
+
+nagios_client_ip_update $1

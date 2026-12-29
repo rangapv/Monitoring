@@ -3,6 +3,7 @@
 #29-12-2026
 #usage: nagiosclient.sh <new-nagios-server-ip>
 
+echo "This is server-ip changes to be updated on the Nagios Client Box"
 nagios_client_restart() {
 
 if [[ (-z "$1" ) ]]
