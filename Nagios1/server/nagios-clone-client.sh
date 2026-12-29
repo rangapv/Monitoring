@@ -18,12 +18,20 @@ if [[ (-f "$clo1") ]]
 then
 	client1clo=`cp $clo1 ${path1}/${clo2}.cfg`
         file2="/usr/local/nagios/etc/objects/servers/${clo2}.cfg"
+
         xline1="address"
         xline2="address                         ${clo2IP}"
-        chaxinet=`sudo sed -i[bkp] "s/${xline1}.*/${xline2}/" $file2`
+	xline3="(\s.*)name(\s.*)mylinux-box"
+
+        chaxinet=`sudo sed -i.bkp. "s/${xline1}.*/${xline2}/" $file2`
         chaxinets="$?"
+
         chaxinetall=`sudo sed -i.bkp. "s/${clo11}/${clo2}/g" $file2`
 	chaxinetalls="$?"
+
+	chaxinetname=`sudo sed -E -i.bkp. "0,/${xline3}/ s/${xline3}/#&/" $file2`
+	chaxinetnames="$?"
+
         echo "$chaxinets"
 	if  [[ ( "$chaxinets" == "0" ) ]]
 	then
@@ -35,6 +43,18 @@ then
 	chaxinet2=`sudo sed -i.bkp "/${xline3}/a ${xline4}" $file1`
 	chaxinets2="$?"
 	echo "$chaxinets2"
+       
+	if [[ ( "$chaxinets" == "0" ) && ( "$chaxinetalls" == "0" ) && ("$chaxinetnames" == "0") && ("$chaxinets2" == "0") ]]
+	then
+	echo "Do you need to validate config and restart nagios services.. (y/n)?"
+        read input
+        if [[ ( "$input" == [yY] ) ]]
+        then
+        source <(curl -s  https://raw.githubusercontent.com/rangapv/Monitoring/refs/heads/main/Nagios1/nagios-restart.sh)
+        echo ""
+        fi
+	fi
+
 
 fi
 
