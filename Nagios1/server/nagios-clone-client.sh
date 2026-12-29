@@ -29,7 +29,7 @@ then
 	file1="/usr/local/nagios/etc/nagios.cfg"
 	xline3="#Client Configurations"
 	xline4="cfg_file=${file2}"
-	chaxinet2=`sudo sed -i.bkp "/${xline3}/a ${xline4}/" $file1`
+	chaxinet2=`sudo sed -i.bkp "/${xline3}/a ${xline4}" $file1`
 	chaxinets2="$?"
 	echo "$chaxinets2"
 
