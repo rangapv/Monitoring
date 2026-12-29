@@ -12,6 +12,7 @@ echo "Enter the IP of the new box that you want to add for monitoring"
 read clo2IP
 
 clo1="/usr/local/nagios/etc/objects/servers/mylinuxclient1.cfg"
+clo11="mylinuxclient1"
 path1="/usr/local/nagios/etc/objects/servers"
 if [[ (-f "$clo1") ]]
 then
@@ -21,6 +22,8 @@ then
         xline2="address                         ${clo2IP}"
         chaxinet=`sudo sed -i[bkp] "s/${xline1}.*/${xline2}/" $file2`
         chaxinets="$?"
+        chaxinetall=`sudo sed -i.bkp. "s/${clo11}/${clo2}/g" $file2`
+	chaxinetalls="$?"
         echo "$chaxinets"
 	if  [[ ( "$chaxinets" == "0" ) ]]
 	then
