@@ -77,7 +77,8 @@ plug3=`tar xzf ./nrpe-4*.tar.gz`
 cd ./nrpe-nrpe-4*
 plug4=`sudo ./configure`
 #plug5=`sudo make`
-plug6=`sudo make check_nrpe`
+#sudo make install
+plug6=`sudo make install`
 cd -
 
 }
