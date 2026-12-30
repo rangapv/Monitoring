@@ -60,8 +60,8 @@ fi
 
 }
 
-#install_nrpe_on_client
+install_nrpe_on_client
 
-install_nrpe_on_server
+#install_nrpe_on_server
 
 check_nrpe
