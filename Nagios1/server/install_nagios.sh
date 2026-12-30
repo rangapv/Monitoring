@@ -8,7 +8,7 @@ flv="apt-get"
 
 preins1=`sudo apt update`
 preins2=`sudo $flv -y install policycoreutils selinux-basics selinux-utils selinux-policy-default auditd`
-preins3=`sudo $flv -y install autoconf gcc libc6 make wget unzip apache2 php libapache2-mod-php libgd-dev ufw`
+preins3=`sudo $flv -y install autoconf gcc libc6 make wget unzip apache2 php net-tools libapache2-mod-php libgd-dev ufw`
 preins4=`sudo $flv -y install openssl libssl-dev`
 
 if [[ ( ! -f ./nagioscore.tar.gz ) ]]
@@ -39,15 +39,12 @@ poins95=`sudo ufw reload`
 
 poins96=`sudo htpasswd -c /usr/local/nagios/etc/htpasswd.users nagiosadmin`
 
-
 poins97=`sudo systemctl restart apache2.service`
 poins98=`sudo systemctl start nagios.service`
-
 
 poins99=`cd -`
 
 }
-
 
 
 install_pluggins() {
@@ -64,11 +61,41 @@ cd ./nagios-plugins-*
 plug4=`sudo ./configure`
 plug5=`sudo make`
 plug6=`sudo make install`
-
 cd -
+
+}
+
+install_nrpe_serveronly() {
+
+if [[ ( ! -f ./nrpe-4*.tar.gz.* ) ]]
+then
+plug2=`wget https://github.com/NagiosEnterprises/nrpe/archive/nrpe-4.1.0.tar.gz`
+fi
+
+plug3=`tar xzf ./nrpe-4*.tar.gz`
+
+cd ./nrpe-nrpe-4*
+plug4=`sudo ./configure`
+#plug5=`sudo make`
+plug6=`sudo make check_nrpe`
+cd -
+
+}
+
+
+kosuru() {
+
+ks1=`sudo cp ./commands.cfg /usr/local/nagios/etc/`
+ks2=`sudo mkdir /usr/local/nagios/etc/objects/servers/`
+ks3=`sudo cp ./vetrisoft.cfg ./mylinuxclient1.cfg /usr/local/nagios/etc/objects/servers/`
+
 }
 
 install_server
 
 install_pluggins
+
+install_nrpe_serveronly
+
+kosuru
 
