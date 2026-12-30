@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
 ##author:rangapv@yahoo.com
 #29-12-2026
-#usage: nagiosserver1.sh <new-nagios-client-ip>
+#usage: nagiosclient-ip.sh <new-nagios-client-ip> <nagios-client-nameofFile>
 
 echo "This is Nagios Client IP config change to be updated on the Nagios Server"
 nagios_client_ip_update() {
 
-if [[ (-z "$1" ) ]]
+if [[ -z "$1" && -z "$2" ]]
 then
 	echo "The script needs the new Nagios client-IP:"
-        echo "script usuage {nagiosclient.sh <new-nagios-client-ip>}"
+        echo "script usuage usage: nagiosclient-ip.sh <new-nagios-client-ip> <nagios-client-nameofFile>"
 	exit
 fi
 file1="/usr/local/nagios/etc/nagios.cfg"
-file2="/usr/local/nagios/etc/objects/servers/mylinuxclient1.cfg"
+file2="/usr/local/nagios/etc/objects/servers/${2}.cfg"
 xline1="address"
 xline2="address                         ${1}"
 xline31="log_file="
@@ -48,4 +48,4 @@ fi
 
 }
 
-nagios_client_ip_update $1
+nagios_client_ip_update $1 $2
