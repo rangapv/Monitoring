@@ -16,7 +16,7 @@ clo11="mylinuxclient1"
 path1="/usr/local/nagios/etc/objects/servers"
 if [[ (-f "$clo1") ]]
 then
-	client1clo=`cp $clo1 ${path1}/${clo2}.cfg`
+	client1clo=`sudo cp $clo1 ${path1}/${clo2}.cfg`
         file2="/usr/local/nagios/etc/objects/servers/${clo2}.cfg"
 
         xline1="address"
@@ -39,8 +39,9 @@ then
 	fi
 	file1="/usr/local/nagios/etc/nagios.cfg"
 	xline3="#Client Configurations"
+	xline31="log_file="
 	xline4="cfg_file=${file2}"
-	chaxinet2=`sudo sed -i.bkp "/${xline3}/a ${xline4}" $file1`
+	chaxinet2=`sudo sed -i.bkp "/${xline31}/a ${xline4}" $file1`
 	chaxinets2="$?"
 	echo "$chaxinets2"
        
