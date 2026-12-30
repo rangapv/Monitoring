@@ -16,7 +16,8 @@ file1="/usr/local/nagios/etc/nagios.cfg"
 file2="/usr/local/nagios/etc/objects/servers/mylinuxclient1.cfg"
 xline1="address"
 xline2="address                         ${1}"
-chaxinet=`sudo sed -i[bkp] "s/${xline1}.*/${xline2}/" $file2`
+xline31="log_file="
+chaxinet=`sudo sed -i.bkp. "s/${xline1}.*/${xline2}/" $file2`
 chaxinets="$?"
 echo "$chaxinets"
 
@@ -29,7 +30,10 @@ then
 	then
 		echo "the client configration file entry is present in the Main nagios.cfg File..all good so far"
 	else
-		echo "the client configuration file entry is missing in the Main nagios.cfg file, update its ENTRY there and restart services"
+		echo "the client configuration file entry is missing in the Main nagios.cfg file, updating its ENTRY now" 
+		xline4="cfg_file=${file2}"
+                chaxinet2=`sudo sed -E -i.bkp "/${xline31}/a ${xline4}" $file1`
+                chaxinets2="$?"
 	fi
 	echo "Do you need to validate config and restart nagios services.. (y/n)?"
 	read input
