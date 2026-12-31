@@ -74,11 +74,12 @@ fi
 
 plug3=`tar xzf ./nrpe-4*.tar.gz`
 
-cd ./nrpe-nrpe-4*
+cd ~/monit/Nagios1/server/nrpe-nrpe-4*
 plug4=`sudo ./configure`
 #plug5=`sudo make`
 #sudo make install
-plug6=`sudo make install`
+plug6=`sudo make install-plugin` 
+plug7=`sudo make nrpe`
 cd -
 
 }
