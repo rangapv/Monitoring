@@ -13,6 +13,7 @@ line4="command[check_zombie_procs]=/usr/local/nagios/libexec/check_procs -w 5 -c
 line5="command[check_total_procs]=/usr/local/nagios/libexec/check_procs -w 150 -c 200"
 
 added1=`sudo sed -i.bkp -e "0,/$line0/{/$line0/{" -e "a $line1" -e "a $line2" -e "a $line3" -e "a $line4" -e "a $line5" -e "}}" "$file1"`
+added2=`sudo sed -i.bak 's/\r$//' $file1` 
 
 }
 
