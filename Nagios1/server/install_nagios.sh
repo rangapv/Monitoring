@@ -86,10 +86,11 @@ cd -
 
 kosuru() {
 
+cd ~/monit/Nagios1/server
 ks1=`sudo cp ./commands.cfg /usr/local/nagios/etc/objects`
 ks2=`sudo mkdir /usr/local/nagios/etc/objects/servers/`
 ks3=`sudo cp ./vetrisoft.cfg ./mylinuxclient1.cfg /usr/local/nagios/etc/objects/servers/`
-
+cd -
 }
 
 install_server
