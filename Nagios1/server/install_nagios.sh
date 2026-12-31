@@ -42,7 +42,7 @@ poins96=`sudo htpasswd -c /usr/local/nagios/etc/htpasswd.users nagiosadmin`
 poins97=`sudo systemctl restart apache2.service`
 poins98=`sudo systemctl start nagios.service`
 
-poins99=`cd -`
+cd -
 
 }
 
@@ -74,12 +74,12 @@ fi
 
 plug3=`tar xzf ./nrpe-4*.tar.gz`
 
-cd ~/monit/Nagios1/server/nrpe-nrpe-4*
+cd ./nrpe-nrpe-4*
 plug4=`sudo ./configure`
 #plug5=`sudo make`
-#sudo make install
-plug6=`sudo make install-plugin` 
-plug7=`sudo make nrpe`
+sudo make install
+#plug6=`sudo make install-plugin` 
+#plug7=`sudo make nrpe`
 cd -
 
 }
@@ -87,11 +87,9 @@ cd -
 
 kosuru() {
 
-cd ~/monit/Nagios1/server
 ks1=`sudo cp ./commands.cfg /usr/local/nagios/etc/objects`
 ks2=`sudo mkdir /usr/local/nagios/etc/objects/servers/`
 ks3=`sudo cp ./vetrisoft.cfg ./mylinuxclient1.cfg /usr/local/nagios/etc/objects/servers/`
-cd -
 }
 
 install_server
