@@ -78,8 +78,8 @@ cd ./nrpe-nrpe-4*
 plug4=`sudo ./configure`
 #plug5=`sudo make`
 #sudo make install
-plug6=`sudo make install-plugin` 
 plug7=`sudo make nrpe`
+plug6=`sudo make install-plugin` 
 cd -
 
 }
